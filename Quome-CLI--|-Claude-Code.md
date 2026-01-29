@@ -1,220 +1,225 @@
 # Using Claude Code with Quome CLI
 
-This guide covers best practices for using Claude Code to build and maintain applications on the Quome platform.
+Build apps with AI, clone to your machine, iterate locally with Claude Code, and auto-deploy on push.
+
+## The Workflow
+
+```
+quome agent start → GitHub repo + live URL → git clone → Claude Code → git push → auto-deploy
+```
 
 ## Getting Started
 
-### Initial Setup
+### 1. Build Your App with Quome Agent
 
-1. **Install and authenticate with Quome CLI**
-   ```bash
-   quome login
-   ```
+```bash
+quome login
+quome agent start "Build a task management app with user auth" --github
+```
 
-2. **Link your project directory**
-   ```bash
-   quome link
-   ```
-   This creates a `.quome.json` file that tells Claude Code which org and app you're working with.
+The `--github` flag is key - it creates a GitHub repository connected to auto-deploy.
 
-3. **Verify your setup**
-   ```bash
-   quome whoami
-   ```
+When complete, you'll get:
+- A **live deployment URL** (e.g., `https://your-app.quome.cloud`)
+- A **GitHub repository URL** (e.g., `https://github.com/you/your-app`)
+
+### 2. Clone and Open in Claude Code
+
+```bash
+git clone https://github.com/you/your-app
+cd your-app
+claude
+```
+
+### 3. Iterate with Claude Code
+
+Make changes with Claude Code. When you push to GitHub, Quome auto-deploys:
+
+```bash
+git add . && git commit -m "Add dark mode" && git push
+```
+
+Your changes go live automatically.
 
 ## Common Workflows
 
-### Creating a New Application
+### Starting a New Project
 
-Ask Claude Code:
-```
-Create a new app called "my-api" in my current org using quome
-```
-
-Claude Code will run:
 ```bash
-quome apps create my-api
+# Basic app
+quome agent start "Build a blog with markdown support" --github
+
+# With specific tech stack
+quome agent start "Build a REST API for inventory management" \
+  --github \
+  --backend fastapi \
+  --database postgresql
+
+# With custom styling
+quome agent start "Build a landing page for a SaaS product" \
+  --github \
+  --frontend nextjs \
+  --primary-color "#6366F1"
 ```
 
-### Deploying Your Application
+### Iterating with the Agent (Remote)
 
-Ask Claude Code:
-```
-Deploy my app to quome
-```
+If you want Quome's AI to make changes directly:
 
-Claude Code will:
-1. Check your current link status with `quome link`
-2. Trigger a deployment with `quome deployments create`
-3. Monitor the deployment with `quome deployments list`
-
-### Managing Secrets
-
-Ask Claude Code:
-```
-Add a DATABASE_URL secret to my quome app
-```
-
-Claude Code will run:
 ```bash
-quome secrets set DATABASE_URL "your-value"
+# Send a follow-up prompt to your app
+quome agent prompt <thread-id> "Add a dark mode toggle"
+
+# Watch the progress
+quome agent state <thread-id> --watch
 ```
 
-To list existing secrets:
+### Iterating with Claude Code (Local)
+
+For local development with Claude Code:
+
+```
+You: Add a search feature to the tasks page
+Claude Code: [makes changes locally]
+You: Looks good, commit and push
+Claude Code: git add . && git commit -m "feat: add task search" && git push
+```
+
+Changes auto-deploy to your live URL.
+
+### Pulling Agent Changes Locally
+
+If you used `quome agent prompt` to make remote changes:
+
 ```bash
-quome secrets list
+quome agent pull <thread-id>  # Sync state
+git pull                       # Get the code changes
 ```
 
-### Viewing Logs
+## Best Practices
 
-Ask Claude Code:
-```
-Show me the logs for my quome app
-```
+### 1. Always Use --github
 
-Claude Code will run:
+This enables the full workflow:
 ```bash
-quome logs
+quome agent start "your idea" --github
 ```
 
-For real-time logs:
+Without `--github`, you won't have a repo to clone and iterate on.
+
+### 2. Clone Immediately After Creation
+
 ```bash
-quome logs --follow
+# After agent completes, clone right away
+git clone <github-url>
+cd <project>
 ```
 
-### Database Management
+### 3. Use Claude Code for Local Iteration
 
-Ask Claude Code:
-```
-Create a postgres database for my app
-```
+Once cloned, Claude Code is your local development environment:
+- Make feature changes
+- Fix bugs
+- Add tests
+- Refactor code
 
-Claude Code will:
+Push to deploy:
 ```bash
-quome db create --type postgres
-quome db list
+git push
 ```
 
-## Best Practices for Claude Code
+### 4. Use Agent Prompts for Major Features
 
-### 1. Always Link First
-
-Before asking Claude Code to perform any quome operations, ensure your directory is linked:
+For bigger changes, you can use the Quome agent:
 ```bash
-quome link
+quome agent prompt <thread-id> "Add Stripe payment integration"
 ```
 
-This allows Claude Code to know which org and app context to use.
-
-### 2. Use Descriptive Requests
-
-Instead of:
-```
-deploy it
-```
-
-Be specific:
-```
-Deploy the current app to quome and show me the deployment status
-```
-
-### 3. Let Claude Code Handle Multi-Step Workflows
-
-Claude Code excels at chaining commands. For example:
-```
-Create a new app called "worker", add a REDIS_URL secret, and deploy it
-```
-
-Claude Code will execute the full workflow:
+Then pull the changes:
 ```bash
-quome apps create worker
-quome link  # if needed
-quome secrets set REDIS_URL "redis://..."
-quome deployments create
+git pull
 ```
 
-### 4. Debugging Deployments
+### 5. Keep Thread ID Handy
 
-Ask Claude Code:
-```
-My deployment failed, help me debug it
-```
-
-Claude Code will:
-1. Check recent deployments: `quome deployments list`
-2. View logs: `quome logs`
-3. Check events: `quome events`
-4. Review secrets: `quome secrets list`
-
-### 5. Managing Multiple Apps
-
-When working with multiple apps, always specify the app:
-```
-Show logs for the "api" app in my org
+Save your thread ID for future agent prompts:
+```bash
+# Store it somewhere or check state
+quome agent state <thread-id>
 ```
 
-Or re-link to switch context:
-```
-Link this directory to the "worker" app
+## Example Session
+
+```bash
+# 1. Create app with Quome agent
+$ quome agent start "Build a habit tracker with streaks and charts" --github
+
+Building: habit-tracker
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%  Stage 8/8
+
+🎉 Your app is live!
+   https://habit-tracker-abc123.quome.cloud
+
+App Name: habit-tracker
+GitHub: https://github.com/youruser/habit-tracker
+Thread ID: 550e8400-e29b-41d4-a716-446655440000
+
+# 2. Clone locally
+$ git clone https://github.com/youruser/habit-tracker
+$ cd habit-tracker
+
+# 3. Open Claude Code
+$ claude
+
+# 4. Make changes
+You: Add a weekly view to the habit tracker
+Claude Code: [implements weekly view]
+
+# 5. Deploy
+You: commit and push this
+Claude Code: git add . && git commit -m "feat: add weekly view" && git push
+
+# Auto-deploys to https://habit-tracker-abc123.quome.cloud
 ```
 
 ## Command Reference
 
 | Task | Command |
 |------|---------|
-| Login | `quome login` |
-| Check auth status | `quome whoami` |
-| Link directory | `quome link` |
-| Unlink directory | `quome unlink` |
-| List orgs | `quome orgs list` |
-| List apps | `quome apps list` |
-| Create app | `quome apps create <name>` |
-| Delete app | `quome apps delete <name>` |
-| Deploy | `quome deployments create` |
-| List deployments | `quome deployments list` |
-| View logs | `quome logs` |
-| Stream logs | `quome logs --follow` |
-| List secrets | `quome secrets list` |
-| Set secret | `quome secrets set <key> <value>` |
-| Delete secret | `quome secrets delete <key>` |
-| List databases | `quome db list` |
-| Create database | `quome db create` |
-| List API keys | `quome keys list` |
-| View events | `quome events` |
-| Upgrade CLI | `quome upgrade` |
+| Start new app | `quome agent start "prompt" --github` |
+| Check progress | `quome agent state <thread-id>` |
+| Watch progress | `quome agent state <thread-id> --watch` |
+| Remote changes | `quome agent prompt <thread-id> "changes"` |
+| Pull state | `quome agent pull <thread-id>` |
+| Stop workflow | `quome agent stop <thread-id>` |
 
-## Example Prompts for Claude Code
+## Tech Stack Options
 
-### App Lifecycle
-- "Create a new quome app called 'api' and link this directory to it"
-- "Deploy my app and watch the logs"
-- "Delete the 'old-worker' app from quome"
-
-### Configuration
-- "Add these environment variables to my quome app: NODE_ENV=production, LOG_LEVEL=info"
-- "Show me all secrets configured for this app"
-- "Remove the DEBUG secret from my app"
-
-### Monitoring
-- "Show me the last 100 lines of logs"
-- "Stream logs and filter for errors"
-- "What events happened in my org today?"
-
-### Database
-- "Create a postgres database and add its URL as a secret"
-- "List all databases in my org"
-
-### Team Management
-- "Add user@example.com to my org"
-- "List all members in my organization"
+```bash
+--backend       # fastapi, express, django, flask
+--backend-lang  # python, javascript, typescript
+--frontend      # react, vue, nextjs, svelte
+--frontend-lang # javascript, typescript
+--database      # postgresql, sqlite, mongodb
+--primary-color # hex color like "#3B82F6"
+```
 
 ## Troubleshooting
 
-### "Not linked" errors
-Run `quome link` to associate your directory with an org and app.
+### No GitHub repo created
+Make sure you used `--github`:
+```bash
+quome agent start "your app" --github
+```
 
-### Authentication issues
-Run `quome login` to re-authenticate. Use `quome whoami` to verify.
+### Changes not deploying
+Push to the main branch:
+```bash
+git push origin main
+```
 
-### Deployment failures
-Ask Claude Code: "Help me debug why my deployment failed" - it will check deployments, logs, and events.
+### Need to check deployment status
+```bash
+quome agent state <thread-id>
+quome logs  # if linked
+```
