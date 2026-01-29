@@ -6,7 +6,7 @@ Build and deploy apps with AI. Use `quome agent` to generate a full application,
 
 - **[Claude Code Guide](https://github.com/quome-cloud/quome-cli/wiki/Claude-Code-Guide)** - Build and iterate on Quome apps using Claude Code
 - **[Cursor Guide](https://github.com/quome-cloud/quome-cli/wiki/Cursor-Guide)** - Build and iterate on Quome apps using Cursor
-- **[CLI Commands](commands.md)** - Reference for all Quome CLI commands
+- **[CLI Commands](https://github.com/quome-cloud/quome-cli/wiki/Quome-CLI-Commands)** - Reference for all Quome CLI commands
 
 ## Quick Start
 
