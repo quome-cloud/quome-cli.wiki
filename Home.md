@@ -8,6 +8,7 @@ Build and deploy apps with AI. Use `quome agent` to generate a full application,
 - **[Cursor Guide](https://github.com/quome-cloud/quome-cli/wiki/Cursor-Guide)** - Build and iterate on Quome apps using Cursor
 - **[CLI Commands](https://github.com/quome-cloud/quome-cli/wiki/Quome-CLI-Commands)** - Reference for all Quome CLI commands
 
+
 ## Quick Start
 
 ```bash
@@ -30,20 +31,14 @@ git push
 
 ## The Workflow
 
-```
-quome agent start --github
-        ↓
-  GitHub repo created
-  App deployed to live URL
-        ↓
-    git clone
-        ↓
-  Iterate locally
-  (Claude Code, Cursor, etc.)
-        ↓
-    git push
-        ↓
-   Auto-deploys
+```mermaid
+flowchart TD
+    A[quome agent start --github] --> B[GitHub repo created<br/>App deployed to live URL]
+    B --> C[git clone]
+    C --> D[Iterate locally<br/>Claude Code, Cursor, etc.]
+    D --> E[git push]
+    E --> F[Auto-deploys]
+    F -.-> D
 ```
 
 ## Key Commands
@@ -60,3 +55,4 @@ quome agent start --github
 
 - [Quome Platform](https://quome.cloud)
 - [GitHub Repository](https://github.com/quome-cloud/quome-cli)
+
