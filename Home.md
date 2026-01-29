@@ -1,1 +1,62 @@
-Welcome to the quome-cli wiki!
+# Quome CLI Wiki
+
+Build and deploy apps with AI. Use `quome agent` to generate a full application, get a GitHub repo and live URL, then iterate locally with your favorite AI coding tool.
+
+## Guides
+
+- **[Claude Code Guide](claude-code-guide.md)** - Build and iterate on Quome apps using Claude Code
+- **[Cursor Guide](cursor-guide.md)** - Build and iterate on Quome apps using Cursor
+- **[CLI Commands](commands.md)** - Reference for all Quome CLI commands
+
+## Quick Start
+
+```bash
+# Install
+brew install quome-cloud/quome/quome
+
+# Login
+quome login
+
+# Build an app with AI (creates GitHub repo + deploys)
+quome agent start "Build a todo app with user auth" --github
+
+# Clone and iterate locally
+git clone <github-url>
+cd <project>
+
+# Push to deploy
+git push
+```
+
+## The Workflow
+
+```
+quome agent start --github
+        ↓
+  GitHub repo created
+  App deployed to live URL
+        ↓
+    git clone
+        ↓
+  Iterate locally
+  (Claude Code, Cursor, etc.)
+        ↓
+    git push
+        ↓
+   Auto-deploys
+```
+
+## Key Commands
+
+| Command | Description |
+|---------|-------------|
+| `quome login` | Authenticate with Quome |
+| `quome agent start "prompt" --github` | Build an app with AI |
+| `quome agent prompt <id> "changes"` | Ask AI to modify your app |
+| `quome agent state <id>` | Check build progress |
+| `quome logs` | View application logs |
+
+## Links
+
+- [Quome Platform](https://quome.cloud)
+- [GitHub Repository](https://github.com/quome-cloud/quome-cli)
