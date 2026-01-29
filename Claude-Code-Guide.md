@@ -4,8 +4,14 @@ Build apps with AI, clone to your machine, iterate locally with Claude Code, and
 
 ## The Workflow
 
-```
-quome agent start → GitHub repo + live URL → git clone → Claude Code → git push → auto-deploy
+```mermaid
+flowchart LR
+    A[quome agent start] --> B[GitHub repo +<br/>live URL]
+    B --> C[git clone]
+    C --> D[Claude Code]
+    D --> E[git push]
+    E --> F[Auto-deploy]
+    F -.-> D
 ```
 
 ## Getting Started
